@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FuzzyRuleSet",
+  "description": "Shared schema for a Simpful fuzzy inference rule set used by both the gateway and logic engine.",
+  "type": "object",
+  "required": ["linguistic_variables", "rules", "inputs"],
+  "properties": {
+    "linguistic_variables": {
+      "type": "array",
+      "description": "List of linguistic variables with their membership functions.",
+      "items": {
+        "$ref": "#/definitions/LinguisticVariable"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "description": "Natural language fuzzy rules in Simpful syntax (e.g. 'IF temperature IS hot THEN fan IS fast').",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Crisp numerical input values keyed by linguistic variable name.",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "definitions": {
+    "LinguisticVariable": {
+      "type": "object",
+      "required": ["name", "min_val", "max_val", "terms"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the linguistic variable."
+        },
+        "min_val": {
+          "type": "number",
+          "description": "Minimum universe of discourse value."
+        },
+        "max_val": {
+          "type": "number",
+          "description": "Maximum universe of discourse value."
+        },
+        "terms": {
+          "type": "array",
+          "description": "List of membership function terms.",
+          "items": {
+            "$ref": "#/definitions/MembershipFunction"
+          }
+        }
+      }
+    },
+    "MembershipFunction": {
+      "type": "object",
+      "required": ["name", "type", "params"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Linguistic label for this term (e.g. 'hot', 'cold')."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["triangular", "trapezoidal", "gaussian", "sigmoid"],
+          "description": "Shape of the membership function."
+        },
+        "params": {
+          "type": "array",
+          "description": "Parameters defining the membership function shape.",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
