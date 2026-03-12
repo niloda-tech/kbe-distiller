@@ -51,3 +51,8 @@ env/
 
 # ---- Docker ----
 .docker/
+
+# ---- Test results ----
+gateway-service/tests/results/
+
+.env

@@ -1,0 +1,55 @@
+### Health check
+GET http://localhost:8080/health
+
+### Distill – temperature to fan speed
+POST http://localhost:8080/distill
+Content-Type: application/json
+
+{
+  "linguistic_variables": [
+    {
+      "name": "temperature",
+      "min_val": 0,
+      "max_val": 100,
+      "terms": [
+        { "name": "cold",   "type": "triangular", "params": [0, 0, 50] },
+        { "name": "warm",   "type": "triangular", "params": [20, 50, 80] },
+        { "name": "hot",    "type": "triangular", "params": [50, 100, 100] }
+      ]
+    },
+    {
+      "name": "fan_speed",
+      "min_val": 0,
+      "max_val": 100,
+      "terms": [
+        { "name": "slow",   "type": "triangular", "params": [0, 0, 50] },
+        { "name": "medium", "type": "triangular", "params": [20, 50, 80] },
+        { "name": "fast",   "type": "triangular", "params": [50, 100, 100] }
+      ]
+    }
+  ],
+  "rules": [
+    "IF (temperature IS cold) THEN (fan_speed IS slow)",
+    "IF (temperature IS warm) THEN (fan_speed IS medium)",
+    "IF (temperature IS hot) THEN (fan_speed IS fast)"
+  ],
+  "inputs": {
+    "temperature": -20.0
+  }
+}
+
+### Identify cat – likely cat
+POST http://localhost:8080/identify-cat
+Content-Type: application/json
+
+{
+  "description": "a fluffy orange tabby kitten that purrs and kneads on my lap"
+}
+
+### Identify cat – unlikely cat
+POST http://localhost:8080/identify-cat
+Content-Type: application/json
+
+{
+  "description": "a large animal that barks and fetches sticks"
+}

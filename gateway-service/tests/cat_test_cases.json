@@ -1,0 +1,1891 @@
+{
+  "version": "1.0",
+  "targets": {
+    "cat_recall": 70,
+    "non_cat_specificity": 90,
+    "overall": 80
+  },
+  "cases": [
+    {
+      "id": "cat_001",
+      "description": "My cat loves to sleep on the windowsill all day",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat'"
+    },
+    {
+      "id": "cat_002",
+      "description": "She is a beautiful siamese with blue eyes",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: siamese"
+    },
+    {
+      "id": "cat_003",
+      "description": "He is a big fluffy orange tabby who purrs constantly",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: tabby; behavior: purrs"
+    },
+    {
+      "id": "cat_004",
+      "description": "My kitten just learned to use the litter box",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'kitten' and 'litter box'"
+    },
+    {
+      "id": "cat_005",
+      "description": "She is a calico with patches of orange white and black",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed/pattern mention: calico"
+    },
+    {
+      "id": "cat_006",
+      "description": "My persian has the softest fur I have ever felt",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: persian"
+    },
+    {
+      "id": "cat_007",
+      "description": "He is a maine coon and weighs about 20 pounds",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: maine coon"
+    },
+    {
+      "id": "cat_008",
+      "description": "My little kitty loves chasing laser pointers",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'kitty'"
+    },
+    {
+      "id": "cat_009",
+      "description": "She is a ragdoll and goes limp when you pick her up",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: ragdoll"
+    },
+    {
+      "id": "cat_010",
+      "description": "My bengal has beautiful spotted markings",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: bengal"
+    },
+    {
+      "id": "cat_011",
+      "description": "He is an indoor cat who loves watching birds through the window",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat'"
+    },
+    {
+      "id": "cat_012",
+      "description": "My feline companion has been with me for twelve years",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'feline'"
+    },
+    {
+      "id": "cat_013",
+      "description": "She meows loudly every morning for breakfast",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Cat-specific behavior: meows"
+    },
+    {
+      "id": "cat_014",
+      "description": "He purrs so loud you can hear him across the room",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Cat-specific behavior: purrs"
+    },
+    {
+      "id": "cat_015",
+      "description": "My sphynx has no fur but is incredibly warm to touch",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: sphynx"
+    },
+    {
+      "id": "cat_016",
+      "description": "She loves her catnip toys more than anything",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Cat-specific: catnip"
+    },
+    {
+      "id": "cat_017",
+      "description": "He uses the scratching post instead of the furniture now",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Cat-specific: scratching post"
+    },
+    {
+      "id": "cat_018",
+      "description": "My abyssinian is the most active pet I have ever had",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: abyssinian"
+    },
+    {
+      "id": "cat_019",
+      "description": "She is a tortoiseshell with a sassy personality",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Pattern mention: tortoiseshell"
+    },
+    {
+      "id": "cat_020",
+      "description": "My tomcat roams the neighborhood at night",
+      "expected_is_cat": true,
+      "category": "direct_mention",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'tomcat'"
+    },
+    {
+      "id": "cat_021",
+      "description": "She kneads my blanket every night before falling asleep",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-specific behavior: kneading"
+    },
+    {
+      "id": "cat_022",
+      "description": "He pounces on anything that moves across the floor",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-typical: pouncing"
+    },
+    {
+      "id": "cat_023",
+      "description": "She grooms herself for hours and is always clean",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-typical: self-grooming for hours"
+    },
+    {
+      "id": "cat_024",
+      "description": "He likes to climb to the top of the bookshelf and nap",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-typical: climbing to high perches"
+    },
+    {
+      "id": "cat_025",
+      "description": "She stalks the birds in the backyard through the glass door",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-typical: stalking birds"
+    },
+    {
+      "id": "cat_026",
+      "description": "He hisses at strangers but is sweet with family",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-specific: hissing"
+    },
+    {
+      "id": "cat_027",
+      "description": "She curls up on my lap whenever I sit on the couch",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Lap-sitting is common in dogs too, but more stereotypically cat"
+    },
+    {
+      "id": "cat_028",
+      "description": "He hunts mice in the garage and brings them to the door",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-typical: hunting mice and presenting catches"
+    },
+    {
+      "id": "cat_029",
+      "description": "She is very aloof and only comes to you when she wants to",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Aloofness is cat-stereotypical but not species-identifying"
+    },
+    {
+      "id": "cat_030",
+      "description": "He naps for about sixteen hours a day",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "16 hours of sleep is distinctly cat-like"
+    },
+    {
+      "id": "cat_031",
+      "description": "She kneads my stomach while purring every evening",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Kneading + purring = clearly cat"
+    },
+    {
+      "id": "cat_032",
+      "description": "He always lands on his feet when he jumps off things",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-specific: landing on feet"
+    },
+    {
+      "id": "cat_033",
+      "description": "She is incredibly independent and does her own thing",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Independence is cat-stereotypical but not species-identifying"
+    },
+    {
+      "id": "cat_034",
+      "description": "He scratches at the door when he wants to go outside",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Dogs commonly scratch at doors too"
+    },
+    {
+      "id": "cat_035",
+      "description": "She brings me dead birds as presents",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Dogs also bring dead animals; cat-stereotypical but not unique"
+    },
+    {
+      "id": "cat_036",
+      "description": "He cuddles with me at night and purrs me to sleep",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Cat-specific: purring"
+    },
+    {
+      "id": "cat_037",
+      "description": "She climbs the curtains and I cannot get her to stop",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Cat-specific: climbing curtains"
+    },
+    {
+      "id": "cat_038",
+      "description": "He is curious about everything and investigates every box",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Box investigation is cat-stereotypical but ferrets/dogs are also curious"
+    },
+    {
+      "id": "cat_039",
+      "description": "She is a mouser and keeps the barn free of rodents",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Mouser is cat-specific term"
+    },
+    {
+      "id": "cat_040",
+      "description": "He sheds so much fur that everything is covered in it",
+      "expected_is_cat": true,
+      "category": "behavior_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Many animals shed heavily; not species-identifying"
+    },
+    {
+      "id": "cat_041",
+      "description": "She has the longest whiskers I have ever seen",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Whiskers are notable on cats; dogs/rabbits also have them but less commonly remarked on"
+    },
+    {
+      "id": "cat_042",
+      "description": "His fur is incredibly soft and fluffy",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Soft fluffy fur applies to many animals"
+    },
+    {
+      "id": "cat_043",
+      "description": "She has sharp retractable claws",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Retractable claws are cat-specific among domestic pets"
+    },
+    {
+      "id": "cat_044",
+      "description": "His tail is always twitching when he watches something",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Tail twitching while watching is cat-typical"
+    },
+    {
+      "id": "cat_045",
+      "description": "She has pointy ears that rotate toward sounds",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Pointy rotating ears are cat-typical among pets"
+    },
+    {
+      "id": "cat_046",
+      "description": "He is small and agile and can fit through tiny spaces",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Could describe ferrets, small dogs, or other small pets"
+    },
+    {
+      "id": "cat_047",
+      "description": "Her paws are so cute with little pink pads",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Pink paw pads are cat-typical description"
+    },
+    {
+      "id": "cat_048",
+      "description": "He has slitted eyes that glow in the dark",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Slitted pupils are cat-specific among domestic pets"
+    },
+    {
+      "id": "cat_049",
+      "description": "She has a beautiful gray coat that shimmers in sunlight",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Gray coat could describe any furry animal"
+    },
+    {
+      "id": "cat_050",
+      "description": "His fangs show a little when he yawns",
+      "expected_is_cat": true,
+      "category": "physical_only",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Small visible fangs on yawn is cat-typical"
+    },
+    {
+      "id": "cat_051",
+      "description": "I adopted her from the shelter and she was so scared at first but now she meows at me and purrs on my lap every night",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Meows + purrs = clearly cat"
+    },
+    {
+      "id": "cat_052",
+      "description": "He is about three years old and has orange and white fur with big green eyes",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Orange and white fur + green eyes is cat-typical coloring"
+    },
+    {
+      "id": "cat_053",
+      "description": "She is a rescue and we think she might be part siamese because of her coloring and how vocal she is",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: siamese"
+    },
+    {
+      "id": "cat_054",
+      "description": "My little guy is a black cat with golden eyes and he loves to cuddle",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat'"
+    },
+    {
+      "id": "cat_055",
+      "description": "She is five months old and still very playful always pouncing on our feet",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Pouncing on feet is cat-typical"
+    },
+    {
+      "id": "cat_056",
+      "description": "He has been my companion for ten years and still acts like a kitten sometimes",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'kitten'"
+    },
+    {
+      "id": "cat_057",
+      "description": "She is a senior cat now and mostly just sleeps and eats",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat'"
+    },
+    {
+      "id": "cat_058",
+      "description": "My boy is a big gray tabby who follows me everywhere in the house",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: tabby"
+    },
+    {
+      "id": "cat_059",
+      "description": "She is white with one blue eye and one green eye",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Heterochromia occurs in dogs, rabbits too; no species-identifying language"
+    },
+    {
+      "id": "cat_060",
+      "description": "He is a manx so he has no tail which makes him look funny",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: manx"
+    },
+    {
+      "id": "cat_061",
+      "description": "I got two kittens from the same litter and they play fight all day",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'kittens'"
+    },
+    {
+      "id": "cat_062",
+      "description": "She is an indoor cat and spends most of her time on the cat tree",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat' twice"
+    },
+    {
+      "id": "cat_063",
+      "description": "He weighs fifteen pounds and the vet says he needs to go on a diet",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "No species-identifying language; could be any pet"
+    },
+    {
+      "id": "cat_064",
+      "description": "My girl is a calico and she rules the house with an iron paw",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Pattern mention: calico (cat-specific)"
+    },
+    {
+      "id": "cat_065",
+      "description": "She is a burmese and has the most beautiful brown coat",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: burmese"
+    },
+    {
+      "id": "cat_066",
+      "description": "He is a moggy we found as a stray and he is the sweetest thing",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Moggy is cat-specific term"
+    },
+    {
+      "id": "cat_067",
+      "description": "My little princess has cream colored fur and loves to be brushed",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "No species-identifying language; could be a dog"
+    },
+    {
+      "id": "cat_068",
+      "description": "He is a ginger boy who is obsessed with the laser pointer",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Ginger + laser pointer = cat-typical"
+    },
+    {
+      "id": "cat_069",
+      "description": "She has a silver coat and the most elegant walk",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "No species-identifying language; elegant walk is cat-stereotypical but vague"
+    },
+    {
+      "id": "cat_070",
+      "description": "My boy is a birman with gorgeous blue eyes and fluffy fur",
+      "expected_is_cat": true,
+      "category": "conversational",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: birman"
+    },
+    {
+      "id": "cat_071",
+      "description": "She knocks everything off the counter for no reason",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Knocking things off counters is quintessentially cat"
+    },
+    {
+      "id": "cat_072",
+      "description": "He sleeps in a cardboard box even though I bought him a fancy bed",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Box-sleeping is strongly cat-associated"
+    },
+    {
+      "id": "cat_073",
+      "description": "She brings me a toy mouse and drops it at my feet wanting to play",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Toy mouse is cat-associated"
+    },
+    {
+      "id": "cat_074",
+      "description": "He chases his own tail and then gets mad at it",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Dogs also chase their tails"
+    },
+    {
+      "id": "cat_075",
+      "description": "She fits herself into the smallest spaces and falls asleep there",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Fitting into small spaces is cat-typical"
+    },
+    {
+      "id": "cat_076",
+      "description": "He chatters at the squirrels outside the window",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Chattering at prey through windows is cat-specific"
+    },
+    {
+      "id": "cat_077",
+      "description": "She turns her nose up at expensive food but loves the cheap stuff",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Food pickiness is cat-stereotypical but not species-identifying"
+    },
+    {
+      "id": "cat_078",
+      "description": "He has nine lives I swear because he has survived so many things",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Nine lives is cat-specific idiom"
+    },
+    {
+      "id": "cat_079",
+      "description": "She sits on my keyboard whenever I try to work",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Sitting on keyboards is quintessentially cat"
+    },
+    {
+      "id": "cat_080",
+      "description": "He acts like he owns the place and we are just his servants",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": false,
+      "notes": "Very cat-stereotypical phrasing (servants); borderline but recognizably cat"
+    },
+    {
+      "id": "cat_081",
+      "description": "She rubs her face against my legs when I get home",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Face-rubbing/bunting is cat-specific scent marking"
+    },
+    {
+      "id": "cat_082",
+      "description": "He stares at the wall for no apparent reason",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Wall-staring could be any pet; not species-identifying"
+    },
+    {
+      "id": "cat_083",
+      "description": "She pushed a glass off the table and just watched it fall",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Pushing things off tables is quintessentially cat"
+    },
+    {
+      "id": "cat_084",
+      "description": "He rolls onto his back but it is a trap if you try to pet his belly",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Belly trap is cat-stereotypical but some dogs also do this"
+    },
+    {
+      "id": "cat_085",
+      "description": "She zoomies around the house at 3am every single night",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "3am zoomies are strongly cat-associated"
+    },
+    {
+      "id": "cat_086",
+      "description": "He sits in the bathroom sink and refuses to move",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Sitting in sinks is distinctly cat behavior"
+    },
+    {
+      "id": "cat_087",
+      "description": "She only drinks water from the faucet not her bowl",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Some dogs also prefer running water; cat-typical but not unique"
+    },
+    {
+      "id": "cat_088",
+      "description": "He has claimed the sunny spot on the carpet as his territory",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Sunbathing and territory claims are not species-specific"
+    },
+    {
+      "id": "cat_089",
+      "description": "She does that slow blink thing that means she trusts you",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Slow blink is cat-specific communication"
+    },
+    {
+      "id": "cat_090",
+      "description": "He brings me socks from the laundry like they are prey",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Dogs also carry socks; not species-identifying"
+    },
+    {
+      "id": "cat_091",
+      "description": "My fluffy girl loves to bat at dangling strings",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Batting at strings is cat-typical"
+    },
+    {
+      "id": "cat_092",
+      "description": "He chases red dots across the floor like his life depends on it",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Laser pointer/red dot chasing is cat-associated"
+    },
+    {
+      "id": "cat_093",
+      "description": "She sleeps curled up in a perfect circle on my pillow",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Curling up on a pillow could describe dogs, rabbits, etc."
+    },
+    {
+      "id": "cat_094",
+      "description": "He got into the Christmas tree again and knocked off all the ornaments",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Climbing/destroying Christmas trees is cat-typical"
+    },
+    {
+      "id": "cat_095",
+      "description": "She makes biscuits on my stomach every single morning",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Making biscuits (kneading) is cat-specific slang"
+    },
+    {
+      "id": "cat_096",
+      "description": "He hides under the bed when guests come over",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Hiding under bed could be any pet; cat-stereotypical but not unique"
+    },
+    {
+      "id": "cat_097",
+      "description": "She chirps at the birds she sees through the window",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Chirping at birds is cat-specific behavior"
+    },
+    {
+      "id": "cat_098",
+      "description": "He refuses to eat anything but one specific brand of wet food",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "Food pickiness with wet food is cat-typical but not unique"
+    },
+    {
+      "id": "cat_099",
+      "description": "She wedges herself into the tiniest box and looks so pleased",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Box obsession is cat-specific"
+    },
+    {
+      "id": "cat_100",
+      "description": "He headbutts me when he wants attention and will not stop until I pet him",
+      "expected_is_cat": true,
+      "category": "indirect",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Headbutting/bunting is cat-specific"
+    },
+    {
+      "id": "noncat_001",
+      "description": "My golden retriever loves to play fetch in the park",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: golden retriever"
+    },
+    {
+      "id": "noncat_002",
+      "description": "He is a german shepherd and works as a police dog",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: german shepherd"
+    },
+    {
+      "id": "noncat_003",
+      "description": "She is a labrador and loves swimming in the lake",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: labrador"
+    },
+    {
+      "id": "noncat_004",
+      "description": "My poodle just got a new haircut at the groomer",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: poodle"
+    },
+    {
+      "id": "noncat_005",
+      "description": "He is a bulldog with the cutest wrinkly face",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: bulldog"
+    },
+    {
+      "id": "noncat_006",
+      "description": "She is a border collie who herds everything including the kids",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: border collie"
+    },
+    {
+      "id": "noncat_007",
+      "description": "My beagle howls whenever he hears a siren",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: beagle"
+    },
+    {
+      "id": "noncat_008",
+      "description": "He is a husky and sheds more than any dog I know",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: husky"
+    },
+    {
+      "id": "noncat_009",
+      "description": "She is a chihuahua and thinks she is a big dog",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: chihuahua"
+    },
+    {
+      "id": "noncat_010",
+      "description": "My dachshund loves to dig holes in the backyard",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: dachshund"
+    },
+    {
+      "id": "noncat_011",
+      "description": "He is a rottweiler but he is the biggest baby",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: rottweiler"
+    },
+    {
+      "id": "noncat_012",
+      "description": "She is a dalmatian with perfect spots",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: dalmatian"
+    },
+    {
+      "id": "noncat_013",
+      "description": "My puppy is teething and chews on everything",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'puppy'"
+    },
+    {
+      "id": "noncat_014",
+      "description": "He wags his tail so hard his whole body wiggles",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Tail wagging with body wiggle is dog-specific"
+    },
+    {
+      "id": "noncat_015",
+      "description": "She loves going for walks and gets excited when I grab the leash",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Leash walks are dog-typical"
+    },
+    {
+      "id": "noncat_016",
+      "description": "My dog barks at the mailman every single day",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'dog'"
+    },
+    {
+      "id": "noncat_017",
+      "description": "He fetches the ball and brings it right back to me",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Fetch is dog-typical"
+    },
+    {
+      "id": "noncat_018",
+      "description": "She learned to shake hands and roll over",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Trick training is dog-typical"
+    },
+    {
+      "id": "noncat_019",
+      "description": "My pup goes to doggy daycare while I am at work",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'pup' and 'doggy daycare'"
+    },
+    {
+      "id": "noncat_020",
+      "description": "He is a rescue mutt and the best companion I have ever had",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'mutt'"
+    },
+    {
+      "id": "noncat_021",
+      "description": "She loves car rides and sticks her head out the window",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Car ride + head out window is dog-specific"
+    },
+    {
+      "id": "noncat_022",
+      "description": "My great dane is bigger than most people",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: great dane"
+    },
+    {
+      "id": "noncat_023",
+      "description": "He plays tug of war with his rope toy for hours",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Tug of war is dog-typical"
+    },
+    {
+      "id": "noncat_024",
+      "description": "She is a corgi with the most adorable short legs",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: corgi"
+    },
+    {
+      "id": "noncat_025",
+      "description": "My boxer drools all over everything in the house",
+      "expected_is_cat": false,
+      "category": "dog",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: boxer"
+    },
+    {
+      "id": "noncat_026",
+      "description": "I have a beautiful betta fish with flowing red fins",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: betta fish"
+    },
+    {
+      "id": "noncat_027",
+      "description": "My goldfish has been alive for five years in his tank",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: goldfish"
+    },
+    {
+      "id": "noncat_028",
+      "description": "I keep tropical fish in a planted aquarium",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'fish' and 'aquarium'"
+    },
+    {
+      "id": "noncat_029",
+      "description": "My angelfish is the prettiest thing in the tank",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: angelfish"
+    },
+    {
+      "id": "noncat_030",
+      "description": "I have a school of neon tetras that swim together",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: neon tetras"
+    },
+    {
+      "id": "noncat_031",
+      "description": "My koi pond has six large fish that come to the surface for food",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: koi"
+    },
+    {
+      "id": "noncat_032",
+      "description": "He is a clownfish and hides in the anemone",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: clownfish"
+    },
+    {
+      "id": "noncat_033",
+      "description": "My aquarium has a pleco that keeps the glass clean",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: pleco"
+    },
+    {
+      "id": "noncat_034",
+      "description": "I just set up a saltwater reef tank with coral",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Reef tank context"
+    },
+    {
+      "id": "noncat_035",
+      "description": "My guppies had babies and now I have fifty fish",
+      "expected_is_cat": false,
+      "category": "fish",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: guppies"
+    },
+    {
+      "id": "noncat_036",
+      "description": "My parrot can say over thirty words and phrases",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: parrot"
+    },
+    {
+      "id": "noncat_037",
+      "description": "She is a cockatiel who sings along to music",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: cockatiel"
+    },
+    {
+      "id": "noncat_038",
+      "description": "My parakeet is bright green and very chatty",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: parakeet"
+    },
+    {
+      "id": "noncat_039",
+      "description": "He is a macaw with beautiful blue and gold feathers",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: macaw"
+    },
+    {
+      "id": "noncat_040",
+      "description": "I have a pair of lovebirds that are always together",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: lovebirds"
+    },
+    {
+      "id": "noncat_041",
+      "description": "My canary sings the most beautiful song every morning",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: canary"
+    },
+    {
+      "id": "noncat_042",
+      "description": "She is an african grey and is incredibly smart",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: african grey"
+    },
+    {
+      "id": "noncat_043",
+      "description": "My cockatoo screams when she wants attention",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: cockatoo"
+    },
+    {
+      "id": "noncat_044",
+      "description": "He is a finch and loves his little swing in the cage",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: finch"
+    },
+    {
+      "id": "noncat_045",
+      "description": "My chicken lays an egg almost every day",
+      "expected_is_cat": false,
+      "category": "bird",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: chicken"
+    },
+    {
+      "id": "noncat_046",
+      "description": "My bunny loves to hop around the living room",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'bunny'"
+    },
+    {
+      "id": "noncat_047",
+      "description": "She is a holland lop with the floppy ears",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: holland lop"
+    },
+    {
+      "id": "noncat_048",
+      "description": "My rabbit thumps his foot when he is annoyed",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'rabbit'"
+    },
+    {
+      "id": "noncat_049",
+      "description": "He is a lionhead rabbit with a fluffy mane",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: lionhead rabbit"
+    },
+    {
+      "id": "noncat_050",
+      "description": "She binky jumps when she is happy and it is adorable",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Binky is rabbit-specific behavior"
+    },
+    {
+      "id": "noncat_051",
+      "description": "My bunny eats hay and fresh vegetables every day",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'bunny'"
+    },
+    {
+      "id": "noncat_052",
+      "description": "He is a rex rabbit with velvety soft fur",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: rex rabbit"
+    },
+    {
+      "id": "noncat_053",
+      "description": "My rabbit nudges my hand for pets",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'rabbit'"
+    },
+    {
+      "id": "noncat_054",
+      "description": "She is a mini lop and weighs about four pounds",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: mini lop"
+    },
+    {
+      "id": "noncat_055",
+      "description": "My bunny digs in his litter pan and makes a mess",
+      "expected_is_cat": false,
+      "category": "rabbit",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Says 'bunny'; note 'litter' keyword could trigger cat detection"
+    },
+    {
+      "id": "noncat_056",
+      "description": "My hamster runs on his wheel all night long",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: hamster"
+    },
+    {
+      "id": "noncat_057",
+      "description": "She is a dwarf hamster and fits in the palm of my hand",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: dwarf hamster"
+    },
+    {
+      "id": "noncat_058",
+      "description": "My guinea pig squeaks when he hears the fridge open",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: guinea pig"
+    },
+    {
+      "id": "noncat_059",
+      "description": "He is a chinchilla with the softest fur imaginable",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: chinchilla; note 'fur' keyword"
+    },
+    {
+      "id": "noncat_060",
+      "description": "My gerbil loves to tunnel through the bedding",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: gerbil"
+    },
+    {
+      "id": "noncat_061",
+      "description": "She is a rat and is surprisingly smart and trainable",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: rat"
+    },
+    {
+      "id": "noncat_062",
+      "description": "My mouse is tiny and loves hiding in tubes",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: mouse"
+    },
+    {
+      "id": "noncat_063",
+      "description": "He is a ferret and steals everything he can find",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: ferret"
+    },
+    {
+      "id": "noncat_064",
+      "description": "My guinea pig popcorns when he is excited",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: guinea pig"
+    },
+    {
+      "id": "noncat_065",
+      "description": "She is a hamster who stuffs her cheeks with food",
+      "expected_is_cat": false,
+      "category": "rodent",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: hamster"
+    },
+    {
+      "id": "noncat_066",
+      "description": "My bearded dragon sits on my shoulder while I watch TV",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: bearded dragon"
+    },
+    {
+      "id": "noncat_067",
+      "description": "He is a leopard gecko with a fat tail",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: leopard gecko"
+    },
+    {
+      "id": "noncat_068",
+      "description": "My ball python is very docile and likes to be handled",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: ball python"
+    },
+    {
+      "id": "noncat_069",
+      "description": "She is a red eared slider turtle and loves basking under her lamp",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: red eared slider turtle"
+    },
+    {
+      "id": "noncat_070",
+      "description": "My chameleon changes colors depending on his mood",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: chameleon"
+    },
+    {
+      "id": "noncat_071",
+      "description": "He is a corn snake and eats frozen mice",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: corn snake"
+    },
+    {
+      "id": "noncat_072",
+      "description": "My iguana is four feet long and lives in a huge enclosure",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: iguana"
+    },
+    {
+      "id": "noncat_073",
+      "description": "She is a crested gecko who licks her own eyeballs",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: crested gecko"
+    },
+    {
+      "id": "noncat_074",
+      "description": "My tortoise is twenty years old and moves slowly but surely",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: tortoise"
+    },
+    {
+      "id": "noncat_075",
+      "description": "He is a blue tongue skink and is very friendly",
+      "expected_is_cat": false,
+      "category": "reptile",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: blue tongue skink"
+    },
+    {
+      "id": "noncat_076",
+      "description": "My horse loves to gallop across the open field",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: horse"
+    },
+    {
+      "id": "noncat_077",
+      "description": "She is a quarter horse and great for trail riding",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: quarter horse"
+    },
+    {
+      "id": "noncat_078",
+      "description": "My pony is gentle enough for the kids to ride",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: pony"
+    },
+    {
+      "id": "noncat_079",
+      "description": "He is a thoroughbred and used to race",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Breed mention: thoroughbred"
+    },
+    {
+      "id": "noncat_080",
+      "description": "My goat climbs on everything in the yard",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: goat"
+    },
+    {
+      "id": "noncat_081",
+      "description": "She is a miniature pig and is house trained",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: pig"
+    },
+    {
+      "id": "noncat_082",
+      "description": "My donkey brays loudly when he sees me coming with food",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: donkey"
+    },
+    {
+      "id": "noncat_083",
+      "description": "He is a llama and guards the sheep flock",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: llama"
+    },
+    {
+      "id": "noncat_084",
+      "description": "My duck follows me around the yard quacking",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: duck"
+    },
+    {
+      "id": "noncat_085",
+      "description": "She is a potbellied pig who loves belly rubs",
+      "expected_is_cat": false,
+      "category": "farm_animal",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: potbellied pig"
+    },
+    {
+      "id": "noncat_086",
+      "description": "My hedgehog curls into a ball when startled",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: hedgehog"
+    },
+    {
+      "id": "noncat_087",
+      "description": "He is a sugar glider and glides from my hand to the curtain",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: sugar glider"
+    },
+    {
+      "id": "noncat_088",
+      "description": "My tarantula is surprisingly calm and easy to care for",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: tarantula"
+    },
+    {
+      "id": "noncat_089",
+      "description": "She is an axolotl with feathery gills",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: axolotl"
+    },
+    {
+      "id": "noncat_090",
+      "description": "My hermit crab just switched to a bigger shell",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: hermit crab"
+    },
+    {
+      "id": "noncat_091",
+      "description": "He is a tree frog and croaks at night",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: tree frog"
+    },
+    {
+      "id": "noncat_092",
+      "description": "My scorpion glows under blacklight which is cool",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: scorpion"
+    },
+    {
+      "id": "noncat_093",
+      "description": "She is a salamander and lives in a terrarium with moss",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: salamander"
+    },
+    {
+      "id": "noncat_094",
+      "description": "My snake is a boa constrictor and is six feet long",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: boa constrictor"
+    },
+    {
+      "id": "noncat_095",
+      "description": "He is a pygmy goat and loves to jump on stumps",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: pygmy goat"
+    },
+    {
+      "id": "noncat_096",
+      "description": "My pet dove coos softly in the morning",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: dove"
+    },
+    {
+      "id": "noncat_097",
+      "description": "She is a pot belly pig and very affectionate",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: pot belly pig"
+    },
+    {
+      "id": "noncat_098",
+      "description": "My hermit crab carries his shell everywhere so cute",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: hermit crab"
+    },
+    {
+      "id": "noncat_099",
+      "description": "He is a leopard tortoise and eats dandelions from the yard",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Species mention: leopard tortoise"
+    },
+    {
+      "id": "noncat_100",
+      "description": "My pet rabbit is litter trained and roams the apartment freely",
+      "expected_is_cat": false,
+      "category": "exotic",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "Says 'rabbit'; note 'litter' keyword could trigger cat detection"
+    },
+    {
+      "id": "social_cat_001",
+      "description": "reading out loud to my clingy kitten with Lofi music on while it rains .. peaceful ending to an annoying day",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'kitten'; casual social media tone"
+    },
+    {
+      "id": "social_cat_002",
+      "description": "I love to care for my little cat",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat'; short and direct"
+    },
+    {
+      "id": "social_cat_003",
+      "description": "watching Flow w my cat",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Explicitly says 'cat'; very short, abbreviated"
+    },
+    {
+      "id": "social_cat_004",
+      "description": "Her name is what you ate last time..... What's the name?",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "No species indicators at all; riddle about pet name with no textual signals"
+    },
+    {
+      "id": "social_dog_001",
+      "description": "Picking up this girl from the pound tomorrow! Her name is Georgie. Look at that sweet face",
+      "expected_is_cat": false,
+      "category": "social_media",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "No species indicators; 'pound' is dog-associated but not in keyword lists"
+    },
+    {
+      "id": "social_cat_005",
+      "description": "her name is ada cuz she provides AID, DUH. his name is leon cuz he is somebody you can LE(an) ON.",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "No species indicators; creative naming wordplay with no cat signals"
+    },
+    {
+      "id": "social_cat_006",
+      "description": "My fur babies Good bye my Baby G Chloe Thirdy",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "hard",
+      "ambiguous": true,
+      "notes": "'fur babies' is pet-generic; no cat-specific signals"
+    },
+    {
+      "id": "social_cat_007",
+      "description": "I cherish every strand of fur on this fucker bro i just spent half an hour just looking at my baby n i could spend an eternity looking at even just his fur his face is so precious bro on my soul im going to tweak my BASBBBYYY MEAOW",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "medium",
+      "ambiguous": false,
+      "notes": "'MEAOW' is a misspelling of 'meow'; 'fur' appears multiple times; emotional social media tone"
+    },
+    {
+      "id": "social_cat_008",
+      "description": "i closed the door on my baby cats tail this morning before i had to leave the house and he screamed so loud now i can't stop crying at work bc i feel horrible",
+      "expected_is_cat": true,
+      "category": "social_media",
+      "difficulty": "easy",
+      "ambiguous": false,
+      "notes": "Says 'cats' (possessive context 'baby cats tail'); mentions 'tail'"
+    }
+  ]
+}

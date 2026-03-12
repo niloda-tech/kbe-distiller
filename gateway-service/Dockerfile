@@ -1,14 +1,16 @@
-FROM gradle:8.7-jdk21 AS build
+FROM eclipse-temurin:21-jdk-jammy AS build
 
 WORKDIR /app
 
 # Copy Gradle wrapper and build files first to cache dependency resolution
+COPY gradlew ./
+COPY gradle ./gradle
 COPY build.gradle.kts settings.gradle.kts ./
-RUN gradle dependencies --no-daemon || true
+RUN ./gradlew dependencies --no-daemon || true
 
 # Copy source and build the fat JAR
 COPY src ./src
-RUN gradle shadowJar --no-daemon
+RUN ./gradlew shadowJar --no-daemon
 
 # ---- Runtime image ----
 FROM eclipse-temurin:21-jre-jammy
