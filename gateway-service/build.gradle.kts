@@ -14,6 +14,7 @@ application {
 
 repositories {
     mavenCentral()
+    maven { url = uri("https://repository.ow2.org/nexus/content/repositories/public/") }
 }
 
 dependencies {
@@ -25,14 +26,17 @@ dependencies {
     implementation(libs.ktor.server.call.logging)
     implementation(libs.ktor.server.status.pages)
 
-    // Ktor HTTP client (to call the Python logic-engine)
-    implementation(libs.ktor.client.core)
-    implementation(libs.ktor.client.cio)
-    implementation(libs.ktor.client.content.negotiation)
-    implementation(libs.ktor.client.logging)
-
     // Kotlinx serialization
     implementation(libs.kotlinx.serialization.json)
+
+    // jFuzzyLogic – in-process Mamdani inference (replaces Python logic-engine)
+    implementation("net.sourceforge.jFuzzyLogic:jFuzzyLogic:1.2.1")
+
+    // ONNX Runtime
+    implementation("com.microsoft.onnxruntime:onnxruntime:1.22.0")
+
+    // HuggingFace tokenizer (Rust bindings via DJL)
+    implementation("ai.djl.huggingface:tokenizers:0.36.0")
 
     // Logging
     implementation(libs.logback.classic)

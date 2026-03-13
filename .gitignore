@@ -49,6 +49,9 @@ env/
 *.iws
 *.ipr
 
+# ---- ML Models ----
+*.onnx
+
 # ---- Docker ----
 .docker/
 

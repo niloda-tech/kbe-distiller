@@ -1,11 +1,5 @@
 package com.kbedistiller
 
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.engine.cio.*
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation as ClientContentNegotiation
-import io.ktor.client.plugins.logging.*
-import io.ktor.client.request.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
@@ -19,6 +13,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.nio.file.Paths
 
 // ---------------------------------------------------------------------------
 // Shared data models (mirror of shared/fuzzy_rule_set.json)
@@ -271,7 +266,12 @@ fun buildCatRuleSet(scores: Map<String, Double>): FuzzyRuleSet {
     fun triangularTerm(name: String, a: Double, b: Double, c: Double) =
         MembershipFunction(name = name, type = "triangular", params = listOf(a, b, c))
 
-    val catInputVars = listOf("feline_keywords", "behavior_score", "physical_score").map { varName ->
+    val baseInputNames = mutableListOf("feline_keywords", "behavior_score", "physical_score")
+    if (scores.containsKey("embedding_score")) {
+        baseInputNames.add("embedding_score")
+    }
+
+    val catInputVars = baseInputNames.map { varName ->
         LinguisticVariable(
             name = varName,
             min_val = 0.0,
@@ -307,7 +307,7 @@ fun buildCatRuleSet(scores: Map<String, Double>): FuzzyRuleSet {
         )
     )
 
-    val rules = listOf(
+    val rules = mutableListOf(
         // Positive rules with anti-cat guard
         "IF (feline_keywords IS high) AND (anti_cat_score IS low) THEN (cat_likelihood IS likely)",
         "IF (feline_keywords IS medium) AND (behavior_score IS high) AND (anti_cat_score IS low) THEN (cat_likelihood IS likely)",
@@ -330,6 +330,14 @@ fun buildCatRuleSet(scores: Map<String, Double>): FuzzyRuleSet {
         "IF (feline_keywords IS low) AND (behavior_score IS low) AND (physical_score IS low) THEN (cat_likelihood IS unlikely)"
     )
 
+    // Embedding-based rules (only when embedding model is available)
+    if (scores.containsKey("embedding_score")) {
+        rules.addAll(listOf(
+            "IF (embedding_score IS high) AND (anti_cat_score IS low) THEN (cat_likelihood IS likely)",
+            "IF (embedding_score IS medium) AND (anti_cat_score IS low) THEN (cat_likelihood IS possible)"
+        ))
+    }
+
     return FuzzyRuleSet(
         linguistic_variables = catInputVars + antiCatVar + outputVar,
         rules = rules,
@@ -346,16 +354,25 @@ fun main() {
 }
 
 fun Application.module() {
-    val logicEngineUrl = System.getenv("LOGIC_ENGINE_URL") ?: "http://localhost:8000"
+    // Initialize embedding service (model loaded once at startup)
+    val embeddingModelPath = System.getenv("EMBEDDING_MODEL_PATH")?.let { Paths.get(it) }
+        ?: Thread.currentThread().contextClassLoader.getResource("models/all-MiniLM-L6-v2")?.let { Paths.get(it.toURI()) }
 
-    val httpClient = HttpClient(CIO) {
-        install(ClientContentNegotiation) {
-            json(Json { ignoreUnknownKeys = true })
+    val embeddingService: EmbeddingService? = if (embeddingModelPath != null) {
+        try {
+            EmbeddingService(embeddingModelPath).also {
+                log.info("EmbeddingService loaded from $embeddingModelPath")
+            }
+        } catch (e: Exception) {
+            log.warn("Failed to load EmbeddingService, embedding scoring disabled: ${e.message}")
+            null
         }
-        install(Logging) {
-            level = LogLevel.INFO
-        }
+    } else {
+        log.warn("No embedding model found, embedding scoring disabled")
+        null
     }
+
+    val fuzzyService = FuzzyInferenceService()
 
     install(ContentNegotiation) {
         json(Json { prettyPrint = true })
@@ -386,29 +403,29 @@ fun Application.module() {
          */
         post("/distill") {
             val ruleSet = call.receive<FuzzyRuleSet>()
-            call.application.log.info("Received /distill request, forwarding to logic-engine")
+            call.application.log.info("Received /distill request")
 
-            val result: InferenceResult = httpClient.post("$logicEngineUrl/infer") {
-                contentType(ContentType.Application.Json)
-                setBody(ruleSet)
-            }.body()
-
-            call.respond(HttpStatusCode.OK, result)
+            val outputs = fuzzyService.infer(ruleSet)
+            call.respond(HttpStatusCode.OK, InferenceResult(outputs = outputs))
         }
 
         post("/identify-cat") {
             val request = call.receive<CatIdentifyRequest>()
             call.application.log.info("Received /identify-cat request")
 
-            val scores = scoreDescription(request.description)
+            val scores = scoreDescription(request.description).toMutableMap()
+
+            // Add embedding score if the model is available
+            if (embeddingService != null) {
+                val textEmbedding = embeddingService.embed(request.description)
+                val embeddingScore = embeddingService.scoreAgainstReferences(textEmbedding)
+                scores["embedding_score"] = embeddingScore
+            }
+
             val ruleSet = buildCatRuleSet(scores)
 
-            val result: InferenceResult = httpClient.post("$logicEngineUrl/infer") {
-                contentType(ContentType.Application.Json)
-                setBody(ruleSet)
-            }.body()
-
-            val catLikelihood = result.outputs["cat_likelihood"] ?: 0.0
+            val outputs = fuzzyService.infer(ruleSet)
+            val catLikelihood = outputs["cat_likelihood"] ?: 0.0
 
             val response = CatIdentifyResponse(
                 cat_likelihood = catLikelihood,

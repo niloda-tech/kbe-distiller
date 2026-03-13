@@ -19,6 +19,11 @@ WORKDIR /app
 
 COPY --from=build /app/build/libs/*-all.jar app.jar
 
+# Copy embedding model files (model.onnx must be downloaded first via download-model.sh)
+COPY src/main/resources/models/ /app/models/
+
+ENV EMBEDDING_MODEL_PATH=/app/models/all-MiniLM-L6-v2
+
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
