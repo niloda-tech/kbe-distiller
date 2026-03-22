@@ -1,0 +1,121 @@
+Feature: Cat Identification from User Descriptions
+  As a user of the cat identification service
+  I want to submit a text description and receive an accurate cat assessment
+  So that I can determine whether the described animal is a cat and learn its details
+
+  # --- Direct Cat Recognition ---
+
+  Scenario: Identify a cat from an explicit mention
+    GIVEN a description that explicitly names a cat
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+    AND the confidence is high
+
+  Scenario: Identify a cat from a breed name
+    GIVEN a description that mentions a specific cat breed
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+    AND the detected breed matches the breed mentioned
+
+  Scenario: Identify a cat from behavioral signals
+    GIVEN a description of an animal purring, kneading, or making biscuits
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is likely a cat
+
+  Scenario: Identify a cat from physical traits
+    GIVEN a description mentioning whiskers, retractable claws, or toe beans
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is likely a cat
+
+  Scenario: Identify a cat from subtle contextual clues
+    GIVEN a description of an animal that knocks things off tables and zooms at 3am
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is likely a cat
+
+  # --- Detail Extraction ---
+
+  Scenario: Extract breed from description
+    GIVEN a description mentioning a "Siamese" cat
+    WHEN the description is submitted for identification
+    THEN the result includes "siamese" as the breed
+
+  Scenario: Extract color from description
+    GIVEN a description of an "orange tabby"
+    WHEN the description is submitted for identification
+    THEN the result includes "orange" as the color
+
+  Scenario: Extract age from description
+    GIVEN a description of a "3 year old" cat
+    WHEN the description is submitted for identification
+    THEN the result includes "3 years old" as the age
+
+  Scenario: Extract age category from description
+    GIVEN a description of a "kitten"
+    WHEN the description is submitted for identification
+    THEN the result includes an age indicator reflecting a young cat
+
+  Scenario: Extract multiple details simultaneously
+    GIVEN a description of a "2 year old black Maine Coon"
+    WHEN the description is submitted for identification
+    THEN the result includes the breed, color, and age
+
+  # --- No-Match / Non-Cat Handling ---
+
+  Scenario: Reject a dog description gracefully
+    GIVEN a description of a golden retriever fetching a ball
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is not a cat
+    AND the confidence of it being a cat is low
+
+  Scenario: Reject a bird description gracefully
+    GIVEN a description of a parrot talking in a cage
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is not a cat
+    AND the confidence of it being a cat is low
+
+  Scenario: Reject a reptile description gracefully
+    GIVEN a description of a gecko basking on a rock
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is not a cat
+
+  Scenario: Handle empty input gracefully
+    GIVEN an empty description
+    WHEN the description is submitted for identification
+    THEN the result indicates no cat was identified
+    AND the response communicates that no match was found
+
+  Scenario: Handle gibberish input gracefully
+    GIVEN a description containing random nonsense text
+    WHEN the description is submitted for identification
+    THEN the result indicates no cat was identified
+    AND the confidence of it being a cat is low
+
+  Scenario: Handle ambiguous input that could be any animal
+    GIVEN a description of a generic "furry pet" with no distinguishing features
+    WHEN the description is submitted for identification
+    THEN the result does not confidently assert it is a cat
+    AND the confidence reflects uncertainty
+
+  # --- Anti-signal Suppression ---
+
+  Scenario: Suppress cat likelihood when non-cat species are mentioned alongside cat traits
+    GIVEN a description that mentions both cat-like traits and a specific dog breed
+    WHEN the description is submitted for identification
+    THEN the result does not confidently assert it is a cat
+
+  # --- Response Structure ---
+
+  Scenario: Response always includes required fields
+    GIVEN any description submitted for identification
+    WHEN the identification completes
+    THEN the response includes a confidence level indicating how likely the animal is a cat
+    AND the response includes a clear yes-or-no cat determination
+    AND the response explains which aspects of the description contributed to the assessment
+
+  Scenario: Detail fields are absent when not detected
+    GIVEN a description of "my cat" with no breed, color, or age mentioned
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+    AND no breed is reported
+    AND no color is reported
+    AND no age is reported

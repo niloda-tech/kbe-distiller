@@ -1,0 +1,115 @@
+Feature: Cat Identification Edge Cases
+  As a user of the cat identification service
+  I want edge cases handled correctly
+  So that the system is robust against tricky, ambiguous, and misleading inputs
+
+  # --- False Positive Traps (should NOT be identified as cats) ---
+
+  Scenario: Reject "catfish" as a cat
+    GIVEN a description of "I caught a catfish in the lake"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is not a cat
+
+  Scenario: Reject "catalog" and other cat-substring words
+    GIVEN a description of "I need to catalog my dog's toys and update the category"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is not a cat
+
+  Scenario: Reject a bobcat or wild cat when domestics are expected
+    GIVEN a description of "We spotted a bobcat near the trail"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is not a cat
+    AND the confidence is low
+
+  Scenario: Reject a description of a cat-like robot or toy
+    GIVEN a description of "The robot cat toy purrs and meows when you press its button"
+    WHEN the description is submitted for identification
+    THEN the result does not confidently assert it is a real cat
+
+  # --- False Negative Traps (SHOULD be identified as cats) ---
+
+  Scenario: Identify a cat from a single onomatopoeia
+    GIVEN a description of "meow"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+
+  Scenario: Identify a cat described only by what it does NOT do
+    GIVEN a description of "She doesn't bark, doesn't fetch, and ignores every command"
+    WHEN the description is submitted for identification
+    THEN the result does not confidently assert it is a cat
+
+  Scenario: Identify a cat from cultural references
+    GIVEN a description of "He acts just like Garfield, lazy and obsessed with lasagna"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is likely a cat
+
+  Scenario: Identify a cat from a poetic or literary description
+    GIVEN a description of "A shadow with emerald eyes who rules the house from the windowsill"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is likely a cat
+
+  # --- Multi-Animal Descriptions ---
+
+  Scenario: Handle a description mentioning both a cat and a dog
+    GIVEN a description of "My cat and dog play together every evening"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+    AND the confidence reflects the mixed signals
+
+  Scenario: Handle a description comparing a pet to a cat
+    GIVEN a description of "My dog thinks he's a cat, he even tries to purr"
+    WHEN the description is submitted for identification
+    THEN the result does not confidently assert it is a cat
+
+  # --- Minimal and Extreme Input ---
+
+  Scenario: Handle a single character input
+    GIVEN a description of "a"
+    WHEN the description is submitted for identification
+    THEN the result indicates no cat was identified
+
+  Scenario: Handle a very long description with buried cat reference
+    GIVEN a description that is several paragraphs about cooking recipes but ends with "oh and my cat jumped on the counter"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+
+  Scenario: Handle repeated words
+    GIVEN a description of "cat cat cat cat cat cat cat"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+    AND the confidence is high
+
+  # --- Breed and Detail Edge Cases ---
+
+  Scenario: Distinguish "Russian Blue" as a breed not just a color
+    GIVEN a description of "my Russian Blue loves to nap in the sun"
+    WHEN the description is submitted for identification
+    THEN the result includes "russian blue" as the breed
+
+  Scenario: Extract color when embedded in a compound word
+    GIVEN a description of "a beautiful black-and-white cat"
+    WHEN the description is submitted for identification
+    THEN the result includes a color
+
+  Scenario: Handle age expressed in months
+    GIVEN a description of "a 4 months old kitten"
+    WHEN the description is submitted for identification
+    THEN the result includes an age reflecting 4 months
+
+  # --- Adversarial / Confusing Input ---
+
+  Scenario: Handle a description that is a question, not a statement
+    GIVEN a description of "Is this a cat?"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is likely a cat
+
+  Scenario: Handle sarcasm or irony
+    GIVEN a description of "Oh sure, this 'cat' barks at the mailman and fetches sticks"
+    WHEN the description is submitted for identification
+    THEN the result does not confidently assert it is a cat
+
+  Scenario: Handle a description in ALL CAPS
+    GIVEN a description of "MY SIAMESE CAT MEOWS ALL NIGHT LONG"
+    WHEN the description is submitted for identification
+    THEN the result indicates the animal is a cat
+    AND the detected breed is "siamese"

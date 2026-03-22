@@ -1,5 +1,9 @@
 package com.kbedistiller
 
+import com.kbedistiller.models.FuzzyRuleSet
+import com.kbedistiller.models.LinguisticVariable
+import com.kbedistiller.models.MembershipFunction
+import com.kbedistiller.services.buildCatRuleSet
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

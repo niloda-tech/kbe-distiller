@@ -1,5 +1,7 @@
 package com.kbedistiller
 
+import com.kbedistiller.models.FuzzyRuleSet
+import com.kbedistiller.models.MembershipFunction
 import net.sourceforge.jFuzzyLogic.FIS
 
 /**

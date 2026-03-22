@@ -1,7 +1,10 @@
+@file:Suppress("ClassName")
+
 package com.kbedistiller
 
 import ai.djl.huggingface.tokenizers.HuggingFaceTokenizer
 import ai.onnxruntime.OnnxTensor
+import ai.onnxruntime.OnnxValue
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import java.nio.LongBuffer
@@ -12,22 +15,17 @@ import kotlin.math.sqrt
  * Singleton service that embeds text using the all-MiniLM-L6-v2 ONNX model.
  * Thread-safe: both OrtSession and HuggingFaceTokenizer support concurrent reads.
  */
-class EmbeddingService(modelDir: Path) {
+class MiniLM_EmbeddingService(modelDir: Path) {
 
-    private val tokenizer: HuggingFaceTokenizer
-    private val ortEnv: OrtEnvironment
-    private val ortSession: OrtSession
+    private val tokenizer: HuggingFaceTokenizer =
+        HuggingFaceTokenizer.newInstance(modelDir.resolve("tokenizer.json"))
+    private val ortEnv: OrtEnvironment =
+        OrtEnvironment.getEnvironment()
+    private val ortSession: OrtSession =
+        ortEnv.createSession(modelDir.resolve("model.onnx").toString())
 
     /** Pre-computed reference embeddings for cat-related phrases. */
-    val referenceEmbeddings: List<FloatArray>
-
-    init {
-        tokenizer = HuggingFaceTokenizer.newInstance(modelDir.resolve("tokenizer.json"))
-        ortEnv = OrtEnvironment.getEnvironment()
-        ortSession = ortEnv.createSession(modelDir.resolve("model.onnx").toString())
-
-        referenceEmbeddings = CAT_REFERENCE_PHRASES.map { embed(it) }
-    }
+    val referenceEmbeddings: List<FloatArray> = CAT_REFERENCE_PHRASES.map { embed(it) }
 
     /**
      * Tokenize and run inference to produce a 384-dim L2-normalized embedding.
@@ -60,8 +58,8 @@ class EmbeddingService(modelDir: Path) {
         val results = ortSession.run(inputs)
 
         // last_hidden_state shape: [1, seqLen, 384]
-        @Suppress("UNCHECKED_CAST")
-        val lastHiddenState = (results[0].value as Array<Array<FloatArray>>)[0]
+
+        val lastHiddenState = results[0].as3dFloatArray()
 
         // Mean-pool using attention mask
         val embeddingDim = lastHiddenState[0].size
@@ -100,6 +98,10 @@ class EmbeddingService(modelDir: Path) {
 
         return pooled
     }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun OnnxValue.as3dFloatArray(): Array<FloatArray> =
+        (this.value as Array<Array<FloatArray>>)[0]
 
     /**
      * Cosine similarity between two L2-normalized vectors (= dot product).

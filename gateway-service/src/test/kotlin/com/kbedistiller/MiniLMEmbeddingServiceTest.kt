@@ -4,11 +4,11 @@ import java.nio.file.Paths
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-class EmbeddingServiceTest {
+class MiniLMEmbeddingServiceTest {
 
-    private val service: EmbeddingService by lazy {
+    private val service: MiniLM_EmbeddingService by lazy {
         val modelDir = Paths.get("src/main/resources/models/all-MiniLM-L6-v2")
-        EmbeddingService(modelDir)
+        MiniLM_EmbeddingService(modelDir)
     }
 
     @Test
@@ -74,7 +74,7 @@ class EmbeddingServiceTest {
 
     @Test
     fun `reference embeddings are precomputed at startup`() {
-        assertTrue(service.referenceEmbeddings.size == EmbeddingService.CAT_REFERENCE_PHRASES.size,
-            "Should have ${EmbeddingService.CAT_REFERENCE_PHRASES.size} reference embeddings")
+        assertTrue(service.referenceEmbeddings.size == MiniLM_EmbeddingService.CAT_REFERENCE_PHRASES.size,
+            "Should have ${MiniLM_EmbeddingService.CAT_REFERENCE_PHRASES.size} reference embeddings")
     }
 }
