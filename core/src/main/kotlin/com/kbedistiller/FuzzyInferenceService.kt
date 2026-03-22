@@ -26,7 +26,7 @@ class FuzzyInferenceService {
 
         val fcl = buildFcl(ruleSet, inputNames, outputNames)
 
-        val fis = FIS.createFromString(fcl, true)
+        val fis = FIS.createFromString(fcl, false)
             ?: throw IllegalStateException("jFuzzyLogic failed to load FCL:\n$fcl")
 
         val rs = fis.getFuzzyRuleSet()

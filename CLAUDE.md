@@ -8,9 +8,10 @@ for fuzzy-logic-based cat identification from text descriptions.
 ## Build and Test
 
 ```bash
-cd gateway-service
-./gradlew build       # compile + test
-./gradlew test        # run all tests
+./gradlew build                      # compile + test all modules
+./gradlew :core:test                 # run core unit tests
+./gradlew :gateway-service:test      # run gateway tests
+./gradlew :gateway-service:build     # compile gateway + deps
 ```
 
 - Language: Kotlin (JVM 21)
@@ -31,7 +32,7 @@ Acceptance tests are `.gwt` files in `specs/` in Given/When/Then format.
    Reads IR from `acceptance-pipeline/ir/`, outputs Kotlin test classes to
    `gateway-service/src/test/kotlin/com/kbedistiller/generated/`.
 
-3. **Run:** `cd gateway-service && ./gradlew test --tests "com.kbedistiller.generated.*"`
+3. **Run:** `./gradlew :gateway-service:test --tests "com.kbedistiller.generated.*"`
 
 Full pipeline: `./run-acceptance-tests.sh`
 
@@ -46,9 +47,10 @@ Full pipeline: `./run-acceptance-tests.sh`
 ## Key Source Locations
 
 - Application entry: `gateway-service/src/main/kotlin/com/kbedistiller/Application.kt`
-- Cat identification logic: `gateway-service/src/main/kotlin/com/kbedistiller/services/CatIdentifierService.kt`
 - Routes: `gateway-service/src/main/kotlin/com/kbedistiller/routes/CatIdentifyRoutes.kt`
-- Models: `gateway-service/src/main/kotlin/com/kbedistiller/models/Models.kt`
-- Fuzzy inference: `gateway-service/src/main/kotlin/com/kbedistiller/FuzzyInferenceService.kt`
-- Embedding service: `gateway-service/src/main/kotlin/com/kbedistiller/EmbeddingService.kt`
-- Existing tests: `gateway-service/src/test/kotlin/com/kbedistiller/`
+- Cat identification logic: `core/src/main/kotlin/com/kbedistiller/services/CatIdentifierService.kt`
+- Models: `core/src/main/kotlin/com/kbedistiller/models/Models.kt`
+- Fuzzy inference: `core/src/main/kotlin/com/kbedistiller/FuzzyInferenceService.kt`
+- Embedding service: `core/src/main/kotlin/com/kbedistiller/MiniLM_EmbeddingService.kt`
+- Core tests: `core/src/test/kotlin/com/kbedistiller/`
+- Gateway tests: `gateway-service/src/test/kotlin/com/kbedistiller/`

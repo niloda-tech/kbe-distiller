@@ -7,7 +7,8 @@ import kotlin.test.assertTrue
 class MiniLMEmbeddingServiceTest {
 
     private val service: MiniLM_EmbeddingService by lazy {
-        val modelDir = Paths.get("src/main/resources/models/all-MiniLM-L6-v2")
+        val modelDir = System.getenv("EMBEDDING_MODEL_PATH")?.let { Paths.get(it) }
+            ?: Paths.get("../gateway-service/src/main/resources/models/all-MiniLM-L6-v2")
         MiniLM_EmbeddingService(modelDir)
     }
 

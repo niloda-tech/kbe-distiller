@@ -70,10 +70,9 @@ fi
 
 # --- Stage 3: Run generated tests ---
 echo "[3/3] Running acceptance tests..."
-cd "$SCRIPT_DIR/gateway-service"
 
-# Run only the generated acceptance tests via Gradle
-./gradlew test --tests "com.kbedistiller.generated.*" --info 2>&1 | tail -50
+# Run only the generated acceptance tests via Gradle (root wrapper, qualified task)
+"$SCRIPT_DIR/gradlew" :gateway-service:test --tests "com.kbedistiller.generated.*" --info 2>&1 | tail -50
 
 echo ""
 echo "=== Acceptance Test Pipeline Complete ==="

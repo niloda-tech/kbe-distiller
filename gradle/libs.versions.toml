@@ -3,6 +3,10 @@ kotlin = "2.3.10"
 ktor = "3.4.1"
 kotlinx-serialization = "1.10.0"
 logback = "1.5.32"
+jfuzzylogic = "1.2.1"
+onnxruntime = "1.22.0"
+djl-tokenizers = "0.36.0"
+clikt = "5.0.3"
 
 [libraries]
 # Ktor Server
@@ -21,6 +25,16 @@ ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "k
 
 # Serialization
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+
+# Fuzzy logic
+jfuzzylogic = { module = "net.sourceforge.jFuzzyLogic:jFuzzyLogic", version.ref = "jfuzzylogic" }
+
+# ML / Embedding
+onnxruntime = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnxruntime" }
+djl-tokenizers = { module = "ai.djl.huggingface:tokenizers", version.ref = "djl-tokenizers" }
+
+# CLI
+clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
 
 # Logging
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }

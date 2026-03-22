@@ -7,8 +7,8 @@
 
 # Gradle
 .gradle/
-gateway-service/build/
-gateway-service/.gradle/
+**/.gradle/
+**/build/
 .kotlin/
 
 # Log files
