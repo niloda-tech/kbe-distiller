@@ -1,3 +1,5 @@
+> Design note. "logic-engine" refers to the former Python service; inference now runs inside the gateway.
+
 # Follow-Up Question Architecture
 
 An extension to the KBE-Distiller fuzzy classification pipeline that resolves uncertain classifications through targeted follow-up questions rather than forcing a binary decision on ambiguous input.

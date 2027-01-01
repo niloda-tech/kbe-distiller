@@ -5,32 +5,29 @@ A monorepo that uses LLMs to extract engineering judgment into a [Simpful](https
 
 ## Architecture
 
-```
-┌───────────────────────────────────────────────────────┐
-│  Client                                               │
-│   POST /distill  ──►  gateway-service (Ktor :8080)    │
-│                            │                          │
-│                            ▼                          │
-│                   logic-engine (FastAPI :8000)         │
-│                   POST /infer  ──►  Simpful FIS        │
-└───────────────────────────────────────────────────────┘
-```
+A single Kotlin (Ktor) service. Fuzzy inference (JFuzzyLogic) and text embeddings (all-MiniLM-L6-v2 on ONNX Runtime) run in-process.
 
-| Service | Language / Framework | Port |
-|---|---|---|
-| `gateway-service` | Kotlin / Ktor | 8080 |
-| `logic-engine` | Python / FastAPI + Simpful | 8000 |
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Health check |
+| `POST /distill` | Run a fuzzy rule set against inputs |
+| `POST /identify-cat` | Demo: score how likely a description is of a cat |
 
 ## Quick Start
 
+Requires JDK 21.
+
 ```bash
-docker compose up --build
+(cd gateway-service && ./download-model.sh)   # ~90 MB, needed for embedding scoring and tests
+./gradlew :gateway-service:run                # serves on http://localhost:8080
 ```
 
-### Hello Fuzzy demo
+### Identify a cat
 
 ```bash
-curl http://localhost:8000/hello-fuzzy
+curl -X POST http://localhost:8080/identify-cat \
+  -H "Content-Type: application/json" \
+  -d '{"description": "a fluffy orange tabby kitten that purrs and kneads on my lap"}'
 ```
 
 ### Full inference via the gateway
@@ -76,40 +73,25 @@ EOF
 
 ```
 .
-├── docker-compose.yml          # Orchestrates both services
-├── gateway-service/            # Kotlin (Ktor) orchestrator
-│   ├── Dockerfile
-│   ├── build.gradle.kts
-│   ├── settings.gradle.kts
-│   └── src/main/kotlin/com/kbedistiller/
-│       └── Application.kt      # POST /distill endpoint
-├── logic-engine/               # Python (FastAPI + Simpful)
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── main.py                 # POST /infer + GET /hello-fuzzy
-└── shared/
-    └── fuzzy_rule_set.json     # Canonical JSON Schema for FuzzyRuleSet
+├── core/              # Fuzzy inference, embeddings, models
+├── gateway-service/   # Ktor server
+├── fuzzy-cli/         # Command-line fuzzy inference
+├── embedding-cli/     # Command-line embeddings
+├── examples/          # CLI example scripts
+├── specs/             # Given/When/Then acceptance specs
+└── shared/            # JSON Schema for FuzzyRuleSet
 ```
 
-## Shared Schema
-
-`shared/fuzzy_rule_set.json` defines the `FuzzyRuleSet` contract used by both services.  
-Python uses Pydantic models and Kotlin uses `@Serializable` data classes — both generated from the same schema.
-
-## Development
-
-### Python logic engine (local)
+## Tests
 
 ```bash
-cd logic-engine
-pip install -r requirements.txt
-uvicorn main:app --reload
+./gradlew :core:test   # run download-model.sh first
 ```
 
-### Kotlin gateway (local)
+## Docker
 
-```bash
-cd gateway-service
-./gradlew run
-```
+`docker-compose.yml` and `gateway-service/Dockerfile` predate the split into modules and do not currently build.
 
+## License
+
+[Apache 2.0](LICENSE)
