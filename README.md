@@ -1,7 +1,11 @@
 # kbe-distiller
 Knowledge Base Engineering Distiller
 
-A monorepo that uses LLMs to extract engineering judgment into a [Simpful](https://github.com/aresio/simpful) fuzzy inference engine.
+An experiment in expressing engineering judgment as fuzzy rules, using [JFuzzyLogic](https://jfuzzylogic.sourceforge.net/) and text embeddings.
+
+**Today:** a fuzzy inference service you give rule sets to, plus a demo that scores whether a description is of a cat, using hand-weighted keywords and embedding similarity.
+
+**Goal, not yet built:** using an LLM to distill those rule sets from engineering knowledge.
 
 ## Architecture
 
